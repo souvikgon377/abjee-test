@@ -239,6 +239,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (accountIsUnavailable) {
           throw new DeletedAccountError();
         }
+
+        if (response.status >= 500) {
+          if ((process.env.NODE_ENV === "development")) {
+            console.warn('[Auth] Profile API unavailable, using Firebase profile fallback.', {
+              status: response.status,
+              message: responseMessage || 'No response message',
+            });
+          }
+          return null;
+        }
+
         throw new Error(responseMessage || `Failed to fetch profile: ${response.status}`);
       }
       const data = await response.json();

@@ -8,9 +8,9 @@ import { sendEmail } from '../src/lib/server/mail.js';
 
 async function test() {
   console.log('Testing SMTP connection and sending a test email...');
-  console.log('SMTP_HOST:', process.env.SMTP_HOST || 'smtp.gmail.com');
+  console.log('SMTP_HOST:', process.env.SMTP_HOST || 'mail.spacemail.com');
   console.log('SMTP_PORT:', process.env.SMTP_PORT || '465');
-  console.log('SMTP_USER:', process.env.SMTP_USER || 'abjeetourism@gmail.com');
+  console.log('SMTP_USER:', process.env.SMTP_USER || 'info@abjeetravel.com');
   console.log('SMTP_PASS is configured:', !!process.env.SMTP_PASS);
 
   if (!process.env.SMTP_PASS) {

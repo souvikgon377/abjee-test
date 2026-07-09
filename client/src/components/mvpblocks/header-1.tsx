@@ -6,7 +6,7 @@ import { publicAsset } from '@/lib/publicAsset';
 import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown, ArrowRight, Shield, LogOut, Bell, RefreshCw, Trash2, Inbox, Crown, Wallet } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowRight, Shield, LogOut, Bell, RefreshCw, Trash2, Inbox, Crown, Wallet, ShoppingBag } from 'lucide-react';
 import { ModeToggle } from './mode-toggle'
 import { useAuth } from '../../contexts/AuthContext';
 import { resolveAvatarUrl } from '@/lib/avatar';
@@ -969,11 +969,19 @@ export default function Header1() {
                   >
                     <Wallet className="h-4 w-4" />
                   </Link>
+                  <Link
+                    href="/abjee-store"
+                    className="relative z-50 inline-flex h-9 w-9 items-center justify-center rounded-full border border-sky-400/60 bg-background text-sky-600 transition-colors hover:bg-sky-500/10 active:scale-95 touch-manipulation pointer-events-auto shrink-0"
+                    aria-label="Open ABJee Store"
+                    title="ABJee Store"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                  </Link>
                   <div className="relative shrink-0" ref={desktopNotificationsRef}>
                     <button
                       type="button"
                       onClick={() => setNotificationsOpen((open) => !open)}
-                      className="relative z-50 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation pointer-events-auto"
+                      className="relative z-50 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-400/70 bg-background text-foreground transition-colors hover:bg-slate-500/10 active:scale-95 touch-manipulation pointer-events-auto dark:border-slate-500/80"
                       aria-label="Open notifications"
                       title="Notifications"
                     >
@@ -993,15 +1001,14 @@ export default function Header1() {
                     <p className="text-sm font-semibold text-foreground leading-tight">
                       {userDisplayName}
                     </p>
-                    <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground leading-tight mt-0.5">
-                      <span>Welcome back!</span>
-                      {isPaidSubscriber && (
+                    {isPaidSubscriber && (
+                      <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground leading-tight mt-0.5">
                         <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/70 bg-amber-100/80 px-2 py-0.5 font-semibold text-amber-700 shadow-[0_0_12px_rgba(251,191,36,0.2)]">
                           <Crown className="h-3 w-3" />
                           Premium
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                   <button
                     type="button"
@@ -1076,11 +1083,19 @@ export default function Header1() {
                 >
                   <Wallet className="h-4 w-4" />
                 </Link>
+                <Link
+                  href="/abjee-store"
+                  className="relative z-50 inline-flex h-9 w-9 items-center justify-center rounded-full border border-sky-400/60 bg-background text-sky-600 transition-colors hover:bg-sky-500/10 active:scale-95 touch-manipulation pointer-events-auto shrink-0"
+                  aria-label="Open ABJee Store"
+                  title="ABJee Store"
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                </Link>
                 <div className="relative shrink-0" ref={mobileNotificationsRef}>
                   <button
                     type="button"
                     onClick={() => setNotificationsOpen((open) => !open)}
-                    className="relative z-50 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation pointer-events-auto"
+                    className="relative z-50 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-400/70 bg-background text-foreground transition-colors hover:bg-slate-500/10 active:scale-95 touch-manipulation pointer-events-auto dark:border-slate-500/80"
                     aria-label="Open notifications"
                     title="Notifications"
                   >
@@ -1199,15 +1214,14 @@ export default function Header1() {
                     </button>
                     <div>
                       <p className="font-medium text-foreground">{userDisplayName}</p>
-                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                        <span>Welcome back!</span>
-                        {isPaidSubscriber && (
+                      {isPaidSubscriber && (
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                           <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/70 bg-amber-100/80 px-2 py-0.5 font-semibold text-amber-700 shadow-[0_0_12px_rgba(251,191,36,0.2)]">
                             <Crown className="h-3 w-3" />
                             Premium
                           </span>
-                        )}
-                      </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                   {userProfile?.role === 'admin' && (

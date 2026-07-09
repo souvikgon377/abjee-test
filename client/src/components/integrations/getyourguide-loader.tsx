@@ -25,7 +25,6 @@ export function GetYourGuideLoader() {
     }, { once: true });
     script.addEventListener('error', () => {
       document.documentElement.dataset.gygScriptStatus = 'error';
-      console.error('[GetYourGuide] Widget script failed to load. Check content blockers and network policy.');
     }, { once: true });
     document.head.appendChild(script);
   }, []);

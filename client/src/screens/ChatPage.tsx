@@ -4413,6 +4413,27 @@ const ChatPage: React.FC = () => {
     return !hasPaidAccess(subscriptionInfo);
   }, [authLoading, userProfile]);
 
+  const filteredOffers = useMemo(() => {
+    return offers.filter((offer) => {
+      if (!userProfile) return true;
+      const ctaHref = offer.ctaHref?.toLowerCase() || '';
+      const ctaText = offer.ctaText?.toLowerCase() || '';
+      const title = offer.title?.toLowerCase() || '';
+      const description = offer.description?.toLowerCase() || '';
+
+      const isLoginOffer =
+        ctaHref.includes('/auth') ||
+        ctaHref.includes('/login') ||
+        ctaHref.includes('/signup') ||
+        ctaText.includes('login') ||
+        ctaText.includes('sign up') ||
+        ctaText.includes('register') ||
+        (title.includes('login') && title.includes('reward'));
+
+      return !isLoginOffer;
+    });
+  }, [offers, userProfile]);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -4474,7 +4495,7 @@ const ChatPage: React.FC = () => {
       )}
       {showOfferSpotlight && (
         <OfferSpotlightPopup
-          offers={offers}
+          offers={filteredOffers}
           contextLabel="Community Offers"
         />
       )}

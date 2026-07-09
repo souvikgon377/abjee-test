@@ -33,7 +33,7 @@ const data = {
     livechat: '/live-chat',
   },
   contact: {
-    email: 'mailto:abjeetourism@gmail.com',
+    email: 'mailto:info@abjeetravel.com',
     phone: 'tel:+91 9830683893',
     address: 'Kolkata, West Bengal, India',
   },

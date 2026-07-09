@@ -1,11 +1,12 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import Link from 'next/link'
 import { MessageCircle, Users, Camera, Map as MapIcon, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { publicAsset } from '@/lib/publicAsset'
+import { useAuth } from '@/contexts/AuthContext'
 
 const Header1 = dynamic(() => import('@/components/mvpblocks/header-1'), {
   ssr: false,
@@ -78,12 +79,34 @@ const INTEREST_PLACES_MAX_PAGES = 20
 const stripHtml = (value: string) => value.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 
 function LandingPage() {
+  const { currentUser } = useAuth()
   const [showCommunityPopup, setShowCommunityPopup] = useState(false)
   const [showFeaturesOverlay, setShowFeaturesOverlay] = useState(false)
   const [offers, setOffers] = useState<HomeOffer[]>([])
   const [interestPlaces, setInterestPlaces] = useState<InterestDestination[]>([])
   const [itineraryCount, setItineraryCount] = useState<number>(0)
   const [isHydrated, setIsHydrated] = useState(false)
+
+  const filteredOffers = useMemo(() => {
+    return offers.filter((offer) => {
+      if (!currentUser) return true
+      const ctaHref = offer.ctaHref?.toLowerCase() || ''
+      const ctaText = offer.ctaText?.toLowerCase() || ''
+      const title = offer.title?.toLowerCase() || ''
+      const description = offer.description?.toLowerCase() || ''
+
+      const isLoginOffer =
+        ctaHref.includes('/auth') ||
+        ctaHref.includes('/login') ||
+        ctaHref.includes('/signup') ||
+        ctaText.includes('login') ||
+        ctaText.includes('sign up') ||
+        ctaText.includes('register') ||
+        (title.includes('login') && title.includes('reward'))
+
+      return !isLoginOffer
+    })
+  }, [offers, currentUser])
 
   useEffect(() => {
     setIsHydrated(true)
@@ -294,7 +317,7 @@ function LandingPage() {
                 </div>
               </div>
 
-              {offers.length > 0 && (
+              {filteredOffers.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -311,7 +334,7 @@ function LandingPage() {
                   </div>
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {offers.slice(0, 6).map((offer, index) => (
+                    {filteredOffers.slice(0, 6).map((offer, index) => (
                       <motion.div
                         key={offer.id}
                         initial={{ opacity: 0, y: 18, scale: 0.97 }}
@@ -348,7 +371,7 @@ function LandingPage() {
       </AnimatePresence>
 
       <OfferSpotlightPopup
-        offers={offers}
+        offers={filteredOffers}
         contextLabel="Home Offers"
       />
 

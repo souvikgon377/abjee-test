@@ -36,6 +36,8 @@ import {
   BookOpen,
   TicketPercent,
   Megaphone,
+  ShoppingBag,
+  Package,
 } from 'lucide-react';
 
 const menuItems = [
@@ -50,6 +52,8 @@ const menuItems = [
   { title: 'Tourist Places', icon: MapPin, view: 'tourist-places' },
   { title: 'Travel Itinerary', icon: FileText, view: 'travel-itinerary' },
   { title: 'Offers', icon: TicketPercent, view: 'offers' },
+  { title: 'ABJee Store', icon: ShoppingBag, view: 'abjee-store' },
+  { title: 'Store Orders', icon: Package, view: 'store-orders' },
   { title: 'Advertisements', icon: Megaphone, view: 'advertisements' },
   { title: 'Reviews & Comments', icon: MessageSquare, view: 'place-feedback' },
   { title: 'Revenue', icon: Zap, view: 'revenue' },

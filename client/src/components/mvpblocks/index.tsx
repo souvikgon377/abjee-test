@@ -15,6 +15,7 @@ import {
   Settings,
   Zap,
   Megaphone,
+  ShoppingBag,
 } from 'lucide-react';
 import { DashboardCard } from '@/components/ui/dashboard-card';
 import { Button } from '@/components/ui/button';
@@ -153,10 +154,12 @@ const AboutPageEditor = lazy(() => import('@/components/ui/about-page-editor').t
 const TripStoriesAdminPanel = lazy(() => import('@/components/ui/trip-stories-admin').then((module) => ({ default: module.TripStoriesAdminPanel })));
 const AdminTravelItenary = lazy(() => import('@/components/ui/travel-itenary'));
 const OffersManager = lazy(() => import('@/components/ui/offers-manager').then((module) => ({ default: module.OffersManager })));
+const AbjeeStoreManager = lazy(() => import('@/components/ui/abjee-store-manager').then((module) => ({ default: module.AbjeeStoreManager })));
 const BookingsOverview = lazy(() => import('@/components/ui/bookings-overview').then((module) => ({ default: module.BookingsOverview })));
 const ExploreInterests = lazy(() => import('@/components/ui/explore-interests'));
 const ABJeeWalletAdminPanel = lazy(() => import('@/app/admin/abjee-wallet/page').then((m) => ({ default: m.default })));
 const AdvertisementsManager = lazy(() => import('@/components/ui/advertisements-manager').then((module) => ({ default: module.AdvertisementsManager })));
+const StoreOrdersManager = lazy(() => import('@/components/ui/store-orders-manager').then((module) => ({ default: module.StoreOrdersManager })));
 
 function SectionLoader() {
   return <div className="h-24 animate-pulse rounded-lg bg-muted/40" />;
@@ -548,6 +551,7 @@ export default function AdminDashboard() {
           { title: 'Users', desc: 'Accounts, roles, and permissions', view: 'users', icon: Users, tone: 'from-blue-500 to-cyan-500' },
           { title: 'Communities', desc: 'Chat communities and moderation', view: 'chatrooms', icon: Database, tone: 'from-violet-500 to-indigo-500' },
           { title: 'Offers', desc: 'Homepage campaigns and promotions', view: 'offers', icon: TicketPercent, tone: 'from-rose-500 to-orange-500' },
+          { title: 'ABJee Store', desc: 'Publish goodies and product assets', view: 'abjee-store', icon: ShoppingBag, tone: 'from-emerald-500 to-sky-500' },
           { title: 'Advertisements', desc: 'Approve and publish ad submissions', view: 'advertisements', icon: Megaphone, tone: 'from-amber-500 to-rose-500' },
           { title: 'Trip Stories', desc: 'Review and curate user stories', view: 'trip-stories', icon: BookOpen, tone: 'from-fuchsia-500 to-pink-500' },
           { title: 'Tourist Places', desc: 'Manage destination directory', view: 'tourist-places', icon: MapPin, tone: 'from-emerald-500 to-teal-500' },
@@ -1332,6 +1336,40 @@ export default function AdminDashboard() {
             </div>
             <Suspense fallback={<SectionLoader />}>
               <OffersManager />
+            </Suspense>
+          </div>
+        );
+
+      case 'abjee-store':
+        return (
+          <div className="mx-auto max-w-7xl space-y-4 sm:space-y-6">
+            <div className="px-2 sm:px-0">
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                ABJee Store
+              </h1>
+              <p className="text-muted-foreground text-sm sm:text-base">
+                Publish goodies with 2D previews, 3D assets, descriptions, and pricing.
+              </p>
+            </div>
+            <Suspense fallback={<SectionLoader />}>
+              <AbjeeStoreManager />
+            </Suspense>
+          </div>
+        );
+
+      case 'store-orders':
+        return (
+          <div className="mx-auto max-w-7xl space-y-4 sm:space-y-6">
+            <div className="px-2 sm:px-0">
+              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                Store Orders
+              </h1>
+              <p className="text-muted-foreground text-sm sm:text-base">
+                Manage customer purchases, review shipping information, and update delivery status.
+              </p>
+            </div>
+            <Suspense fallback={<SectionLoader />}>
+              <StoreOrdersManager />
             </Suspense>
           </div>
         );

@@ -14,9 +14,9 @@ export async function sendEmail({
   text: string;
   html?: string;
 }) {
-  const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
+  const smtpHost = process.env.SMTP_HOST || 'mail.spacemail.com';
   const smtpPort = parseInt(process.env.SMTP_PORT || '465', 10);
-  const smtpUser = process.env.SMTP_USER || 'abjeetourism@gmail.com';
+  const smtpUser = process.env.SMTP_USER || 'info@abjeetravel.com';
   const smtpPass = process.env.SMTP_PASS || '';
 
   if (!smtpPass) {
