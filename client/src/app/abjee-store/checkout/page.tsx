@@ -365,6 +365,32 @@ export default function AbjeeStoreCheckoutPage() {
                   <span className="text-slate-600 dark:text-slate-300">Subtotal</span>
                   <span className="font-bold">{formatPrice(subtotal, currency)}</span>
                 </div>
+
+                {currentUser && availableWalletPoints > 0 ? (
+                  <div className="my-2 flex items-start gap-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-black">
+                    <input
+                      id="use-wallet-checkout"
+                      type="checkbox"
+                      checked={useWalletPoints}
+                      disabled={subtotal <= 0}
+                      onChange={(event) => setUseWalletPoints(event.target.checked)}
+                      className="mt-1 h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+                    />
+                    <label htmlFor="use-wallet-checkout" className="cursor-pointer select-none">
+                      <div className="flex items-center gap-2 text-sm font-bold">
+                        <Wallet className="h-4 w-4 text-emerald-600" />
+                        Redeem ABJee Wallet points
+                      </div>
+                      <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        Available: {availableWalletPoints} RB points
+                      </div>
+                      <div className="mt-0.5 text-[10px] text-slate-400 dark:text-slate-500">
+                        Redeemable now: {formatPrice(Math.min(subtotal, availableWalletPoints), currency)}
+                      </div>
+                    </label>
+                  </div>
+                ) : null}
+
                 {useWalletPoints ? (
                   <div className="flex justify-between text-sm text-emerald-700 dark:text-emerald-300">
                     <span className="inline-flex items-center gap-1">
